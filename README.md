@@ -38,12 +38,12 @@ vinext({
 })
 ```
 
-Workers Cache is enabled in `wrangler.jsonc`:
+Workers Cache is enabled in `cloudflare.config.ts`:
 
-```json
-"cache": {
-  "enabled": true
-}
+```ts
+cache: {
+  enabled: true,
+},
 ```
 
 No KV namespace or other storage binding is required for this demo.
@@ -62,14 +62,16 @@ to Cloudflare.
 
 ## Deploy
 
-Authenticate Wrangler with the Cloudflare account you want to use, then run:
+Sign in to the Cloudflare CLI (`npx cf auth login`) with the account you want to
+use, then run:
 
 ```bash
 npm run deploy
 ```
 
-Wrangler selects the authenticated account; the repository does not contain an
-account ID or credentials.
+`npm run deploy` runs `cf deploy`, which builds the app with Vite and deploys it
+to the authenticated account; the repository does not contain an account ID or
+credentials.
 
 ## License
 
